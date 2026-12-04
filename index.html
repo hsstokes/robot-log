@@ -144,6 +144,8 @@
         a.mark-tile:hover { transform: translateY(-2px); opacity: 1; }
         .mark-tile .mark-glyph { font-family: 'DM Serif Display', serif; font-size: 2.6em; line-height: 1.1; display: block; margin-bottom: 4px; color: var(--paper); }
         .mark-tile .mark-name { font-family: 'Space Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; display: block; color: var(--paper); }
+        .mark-tile .mark-count { font-family: 'Space Mono', monospace; font-size: 0.64rem; display: block; margin-top: 6px; color: var(--paper); }
+        .mark-tile.to-draw .mark-count { color: var(--ink); }
         .mark-tile .mark-state { font-family: 'Space Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-top: 6px; color: rgba(242,237,232,0.6); }
         .mark-tile.to-draw { background: none; border: 1px dashed var(--mid); color: var(--ink); }
         .mark-tile.to-draw .mark-glyph, .mark-tile.to-draw .mark-name { color: var(--ink); }
@@ -184,14 +186,14 @@
     </div>
     <h3>The six marks</h3>
     <div class="mark-strip">
-        <a class="mark-tile" href="#exp08"><span class="mark-glyph">.</span><span class="mark-name">Full stop</span><span class="mark-state">Drawn &middot; Exp 08</span></a>
-        <a class="mark-tile" href="#exp09"><span class="mark-glyph">,</span><span class="mark-name">Comma</span><span class="mark-state">Drawn &middot; Exp 09</span></a>
-        <a class="mark-tile" href="#exp07"><span class="mark-glyph">?</span><span class="mark-name">Question mark</span><span class="mark-state">Drawn &middot; Exp 07</span></a>
-        <a class="mark-tile" href="#exp10"><span class="mark-glyph">!</span><span class="mark-name">Exclamation</span><span class="mark-state">Drawn &middot; Exp 10</span></a>
-        <div class="mark-tile to-draw"><span class="mark-glyph">;</span><span class="mark-name">Semicolon</span><span class="mark-state">Not yet drawn</span></div>
-        <div class="mark-tile to-draw"><span class="mark-glyph">&hellip;</span><span class="mark-name">Ellipsis</span><span class="mark-state">Not yet drawn</span></div>
+        <a class="mark-tile" href="#exp08"><span class="mark-glyph">.</span><span class="mark-name">Full stop</span><span class="mark-count">3,373 data points</span><span class="mark-state">Drawn &middot; Exp 08</span></a>
+        <a class="mark-tile" href="#exp09"><span class="mark-glyph">,</span><span class="mark-name">Comma</span><span class="mark-count">3,787 data points</span><span class="mark-state">Drawn &middot; Exp 09</span></a>
+        <a class="mark-tile" href="#exp07"><span class="mark-glyph">?</span><span class="mark-name">Question mark</span><span class="mark-count">275 data points</span><span class="mark-state">Drawn &middot; Exp 07</span></a>
+        <a class="mark-tile" href="#exp10"><span class="mark-glyph">!</span><span class="mark-name">Exclamation</span><span class="mark-count">28 data points</span><span class="mark-state">Drawn &middot; Exp 10</span></a>
+        <div class="mark-tile to-draw"><span class="mark-glyph">;</span><span class="mark-name">Semicolon</span><span class="mark-count">6,021 data points</span><span class="mark-state">Not yet drawn</span></div>
+        <div class="mark-tile to-draw"><span class="mark-glyph">&hellip;</span><span class="mark-name">Ellipsis</span><span class="mark-count">38 data points</span><span class="mark-state">Not yet drawn</span></div>
     </div>
-    <p class="mark-strip-note">The marks come from The Secret Lives of Punctuation. Experiments 01 to 06 built the machine. The artworks start at Experiment 07.</p>
+    <p class="mark-strip-note">The marks come from The Secret Lives of Punctuation. The counts are the first ones produced, which each drawing was made from, and they have not been changed. Experiments 01 to 06 built the machine. The artworks start at Experiment 07.</p>
 </section>
 
 <!-- NAVIGATION -->
