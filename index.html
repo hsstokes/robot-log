@@ -138,6 +138,25 @@
         .analysis-card p { margin: 0; font-size: 0.82rem; color: var(--mid); }
         @media (min-width: 600px) { .analysis-grid { grid-template-columns: repeat(2, 1fr); } }
 
+        /* the six marks, and where the artworks begin */
+        .mark-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin: 22px 0 6px; }
+        .mark-tile { background: var(--ink); color: var(--paper); border-radius: 3px; padding: 14px 8px 12px; text-align: center; text-decoration: none; display: block; transition: transform 0.2s; }
+        a.mark-tile:hover { transform: translateY(-2px); opacity: 1; }
+        .mark-tile .mark-glyph { font-family: 'DM Serif Display', serif; font-size: 2.6em; line-height: 1.1; display: block; margin-bottom: 4px; color: var(--paper); }
+        .mark-tile .mark-name { font-family: 'Space Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; display: block; color: var(--paper); }
+        .mark-tile .mark-state { font-family: 'Space Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-top: 6px; color: rgba(242,237,232,0.6); }
+        .mark-tile.to-draw { background: none; border: 1px dashed var(--mid); color: var(--ink); }
+        .mark-tile.to-draw .mark-glyph, .mark-tile.to-draw .mark-name { color: var(--ink); }
+        .mark-tile.to-draw .mark-state { color: #5f5a55; }
+        .mark-strip-note { font-family: 'Space Mono', monospace; font-size: 0.62rem; color: #5f5a55; margin: 0 0 20px; }
+        .phase-label { font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); margin: 26px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--warm-border); }
+        .phase-label span { font-weight: 400; color: #5f5a55; text-transform: none; letter-spacing: 0.02em; }
+        .phase-break { background: var(--ink); color: var(--paper); border-radius: 3px; padding: 22px 25px; margin: 10px 0 30px; }
+        .phase-break h2 { color: var(--paper); margin: 0 0 8px; font-size: 1.6em; }
+        .phase-break p { color: var(--paper); margin: 0 0 0.8em; font-size: 0.85rem; }
+        .phase-break p:last-child { margin-bottom: 0; }
+        .phase-break .phase-kicker { font-family: 'Space Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(242,237,232,0.55); margin: 0 0 8px; }
+
         .dotted-divider { border: none; border-top: 1px solid var(--warm-border); margin: 30px 0; }
         footer { margin-top: 40px; border-top: 1px solid var(--warm-border); padding: 20px 0; }
         .footer-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
@@ -163,6 +182,16 @@
         <p>A working record of building a two-servo pen arm on an Arduino. Each entry notes what was made, what went wrong, what changed, and exactly how it is wired and coded, so it can be rebuilt.</p>
         <p>The arm is groundwork for The Secret Lives of Punctuation. The aim is for it to draw punctuation marks from the bot&rsquo;s side of the conversation data on the same sheet as my own hand-drawn gestures, so the human marks and the machine's marks sit as two separate outcomes.</p>
     </div>
+    <h3>The six marks</h3>
+    <div class="mark-strip">
+        <a class="mark-tile" href="#exp08"><span class="mark-glyph">.</span><span class="mark-name">Full stop</span><span class="mark-state">Drawn &middot; Exp 08</span></a>
+        <a class="mark-tile" href="#exp09"><span class="mark-glyph">,</span><span class="mark-name">Comma</span><span class="mark-state">Drawn &middot; Exp 09</span></a>
+        <a class="mark-tile" href="#exp07"><span class="mark-glyph">?</span><span class="mark-name">Question mark</span><span class="mark-state">Drawn &middot; Exp 07</span></a>
+        <a class="mark-tile" href="#exp10"><span class="mark-glyph">!</span><span class="mark-name">Exclamation</span><span class="mark-state">Drawn &middot; Exp 10</span></a>
+        <div class="mark-tile to-draw"><span class="mark-glyph">;</span><span class="mark-name">Semicolon</span><span class="mark-state">Not yet drawn</span></div>
+        <div class="mark-tile to-draw"><span class="mark-glyph">&hellip;</span><span class="mark-name">Ellipsis</span><span class="mark-state">Not yet drawn</span></div>
+    </div>
+    <p class="mark-strip-note">The marks come from The Secret Lives of Punctuation. Experiments 01 to 06 built the machine. The artworks start at Experiment 07.</p>
 </section>
 
 <!-- NAVIGATION -->
@@ -230,6 +259,7 @@
 <section id="entries">
     <div class="section-content">
         <h2 class="section-title">Entries</h2>
+        <p class="phase-label">Part one <span>&middot; Building the machine &middot; 16 to 30 October 2026</span></p>
         <div class="entry-grid">
             <div class="entry-card" onclick="scrollToSection('exp01')"><div class="entry-num">01</div><div class="entry-name">Two servos and a paper arm</div><div class="entry-status">Done</div></div>
             <div class="entry-card" onclick="scrollToSection('exp02')"><div class="entry-num">02</div><div class="entry-name">Writing the code by hand</div><div class="entry-status">Done</div></div>
@@ -237,6 +267,9 @@
             <div class="entry-card" onclick="scrollToSection('exp04')"><div class="entry-num">04</div><div class="entry-name">A shield and a pen lift</div><div class="entry-status">Done</div></div>
             <div class="entry-card" onclick="scrollToSection('exp05')"><div class="entry-num">05</div><div class="entry-name">The pen lift moves</div><div class="entry-status">Done</div></div>
             <div class="entry-card" onclick="scrollToSection('exp06')"><div class="entry-num">06</div><div class="entry-name">Three servos: the arm and the pen lift together</div><div class="entry-status">Done</div></div>
+        </div>
+        <p class="phase-label">Part two <span>&middot; The artworks &middot; from 12 November 2026</span></p>
+        <div class="entry-grid">
             <div class="entry-card" onclick="scrollToSection('exp07')"><div class="entry-num">07</div><div class="entry-name">The question mark, with all 275 marks</div><div class="entry-status">Done</div></div>
             <div class="entry-card" onclick="scrollToSection('exp08')"><div class="entry-num">08</div><div class="entry-name">The full stop, with all 3,373 marks</div><div class="entry-status">Done</div></div>
             <div class="entry-card" onclick="scrollToSection('exp09')"><div class="entry-num">09</div><div class="entry-name">The comma, with all 3,787 marks and a tail</div><div class="entry-status">Done</div></div>
@@ -1093,7 +1126,12 @@ void loop() {
 </div>
 </section>
 
-<hr class="dotted-divider">
+<div class="phase-break" id="artworks-begin">
+    <p class="phase-kicker">Part two</p>
+    <h2>The artworks start here</h2>
+    <p>Experiments 01 to 06 were machine experiments: building the arm, learning the code, and finding out what it could draw. From Experiment 07, each entry is one punctuation mark drawn on paper from the bot&rsquo;s data, next to my own hand drawing of the same mark.</p>
+    <p>These are the physical artworks. Each entry records the mark, the data behind it and the choices made.</p>
+</div>
 
 <section id="exp07">
 <div class="log-entry">
