@@ -197,7 +197,7 @@
         <a class="mark-tile" href="#exp07"><span class="mark-glyph">?</span><span class="mark-name">Question mark</span><span class="mark-count">275 data points</span><span class="mark-state">Drawn &middot; Exp 07</span></a>
         <a class="mark-tile" href="#exp10"><span class="mark-glyph">!</span><span class="mark-name">Exclamation</span><span class="mark-count">28 data points</span><span class="mark-state">Drawn &middot; Exp 10</span></a>
         <a class="mark-tile" href="#exp11"><span class="mark-glyph">;</span><span class="mark-name">Semicolon</span><span class="mark-count">6,021 data points</span><span class="mark-state">Drawn &middot; Exp 11</span></a>
-        <div class="mark-tile to-draw"><span class="mark-glyph">&hellip;</span><span class="mark-name">Ellipsis</span><span class="mark-count">38 data points</span><span class="mark-state">Not yet drawn</span></div>
+        <div class="mark-tile to-draw"><span class="mark-glyph">:</span><span class="mark-name">Colon</span><span class="mark-count">9,727 data points</span><span class="mark-state">Not yet drawn</span></div>
     </div>
     <p class="mark-strip-note">The marks come from The Secret Lives of Punctuation. The counts are the first ones produced, which each drawing was made from, and they have not been changed. Experiments 01 to 06 built the machine. The artworks start at Experiment 07.</p>
     <p class="mark-strip-note"><strong>A note on the counts.</strong> Some marks, the semicolon especially, appear far more often than they would in ordinary writing. I found out why by asking how the counts were made. The conversation the data came from included Claude's code as well as its writing, and the counting did not tell the two apart. A semicolon at the end of a line of code was counted in the same way as a semicolon in a sentence, and code uses them constantly. I have kept the original counts, because each drawing was made from them.</p>
@@ -3472,7 +3472,6 @@ void loop() {
         <div class="highlight-box">
             <h4>Next steps</h4>
             <ul>
-                <li>Experiment 12: the ellipsis, the last of the six marks. I am leaving out the colon, because I do not trust its count in <code class="inline">punctuation_data.csv</code>.</li>
                 <li>The bot decides how each mark is drawn: the gesture, the size, the speed and the number of passes. The data decides when. Each choice is logged with the model, the date and the prompt, and I write and learn the code.</li>
                 <li>Photograph the result so my hand-drawn response and the machine's marks sit side by side, with less else on the page.</li>
                 <li>Log the intended path next to what was actually drawn.</li>
