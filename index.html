@@ -66,6 +66,12 @@
         .photo-display img { width: 100%; max-height: 640px; object-fit: cover; object-position: top; display: block; }
         .photo-display video { width: 100%; max-height: 640px; background: var(--ink); display: block; margin: 0 auto; }
         .photo-caption { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: rgba(242,237,232,0.45); font-style: italic; margin: 0; padding: 10px 20px 14px; background: var(--ink); line-height: 1.6; }
+        .photo-triptych { background: var(--ink); margin: 0 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+        .photo-triptych figure { margin: 0; background: var(--ink); display: flex; flex-direction: column; }
+        .photo-triptych img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+        .photo-triptych .photo-label { padding: 12px 14px 8px; }
+        .photo-triptych .photo-caption { padding: 8px 14px 14px; }
+        @media (max-width: 700px) { .photo-triptych { grid-template-columns: 1fr; } }
         .session-metadata { background: var(--paper-mid); border-radius: 3px; padding: 10px 14px; margin: 0 0 18px; font-family: 'Space Mono', monospace; font-size: 0.62rem; display: flex; flex-wrap: wrap; gap: 8px 20px; }
         .metadata-item { display: flex; gap: 5px; }
         .metadata-label { font-weight: 700; color: var(--ink); }
@@ -1159,22 +1165,22 @@ void loop() {
             <p class="photo-caption">One minute of the run. Each pull of the pen is one question mark from the data.</p>
         </div>
 
-        <div class="photo-display">
-            <span class="photo-label">My hand gesture for a question mark</span>
-            <img src="images/exp07-question-mark-hand-gesture.jpg" alt="A pen drawing of an open hand, the fingers spread and tilted, on a white card with a raised frame. Beneath it a printed label reads: Human interpretation of a question mark, through the gestural nuances a hand can express." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My interpretation of a question mark, as a hand.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">The result: my hand gesture and the machine&rsquo;s drawing</span>
-            <img src="images/exp07-question-mark-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand drawing of an open hand. Right: the machine&rsquo;s drawing, a dense band of black ink strokes that starts near the top and ends in heavy clusters lower down. Each card has a printed label underneath." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 275 question marks. Each frame was cut on the Cricut, and the labels were drawn with the Cricut pen.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">A closer look at the machine&rsquo;s drawing</span>
-            <img src="images/exp07-question-mark-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: a dense band of black pen strokes curving down the card, with heavy clusters near the bottom. The printed label underneath begins: Question mark, 275 questions from one conversation." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">Each pull of the pen is one of the 275 question marks.</p>
+        <div class="photo-triptych">
+            <figure>
+                <span class="photo-label">My hand gesture</span>
+                <img src="images/exp07-question-mark-hand-gesture.jpg" alt="A pen drawing of an open hand, the fingers spread and tilted, on a white card with a raised frame. Beneath it a printed label reads: Human interpretation of a question mark, through the gestural nuances a hand can express.">
+                <p class="photo-caption">My interpretation of a question mark, as a hand.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The pair</span>
+                <img src="images/exp07-question-mark-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand drawing of an open hand. Right: the machine&rsquo;s drawing, a dense band of black ink strokes that starts near the top and ends in heavy clusters lower down. Each card has a printed label underneath.">
+                <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 275 question marks. Each frame was cut on the Cricut, and the labels were drawn with the Cricut pen.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The machine&rsquo;s drawing</span>
+                <img src="images/exp07-question-mark-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: a dense band of black pen strokes curving down the card, with heavy clusters near the bottom. The printed label underneath begins: Question mark, 275 questions from one conversation.">
+                <p class="photo-caption">Each pull of the pen is one of the 275 question marks.</p>
+            </figure>
         </div>
 
         <div class="session-metadata">
@@ -1326,22 +1332,22 @@ void loop() { }</pre>
             <p class="photo-caption">Twenty seconds of the run. Each touch of the pen is one full stop from the data. The whole run took about 35 minutes.</p>
         </div>
 
-        <div class="photo-display">
-            <span class="photo-label">My hand gesture for a full stop</span>
-            <img src="images/exp08-full-stop-hand-gesture.jpg" alt="A pen drawing of a closed fist made of curled fingers and thumbs, with a dark, rough shadow around its outline, on a white card with a raised frame." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My interpretation of a full stop, as a hand: a closed fist.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">The result: my hand gesture and the machine&rsquo;s drawing</span>
-            <img src="images/exp08-full-stop-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand drawing of a closed fist, with a lot of empty space below it. Right: the machine&rsquo;s drawing, a diagonal trail of small marks that thickens into dense black marks near the bottom. Each card has a printed label underneath." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 3,373 full stops. Each frame was cut on the Cricut, and the labels were drawn with the Cricut pen.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">A closer look at the machine&rsquo;s drawing</span>
-            <img src="images/exp08-full-stop-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: a diagonal trail of small marks at the top that thickens into dense black strokes lower down, ending in heavy clusters near the bottom. The printed label underneath begins: Full stop, 3,373 full stops from one conversation." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">Each touch of the pen is one full stop from the data.</p>
+        <div class="photo-triptych">
+            <figure>
+                <span class="photo-label">My hand gesture</span>
+                <img src="images/exp08-full-stop-hand-gesture.jpg" alt="A pen drawing of a closed fist made of curled fingers and thumbs, with a dark, rough shadow around its outline, on a white card with a raised frame.">
+                <p class="photo-caption">My interpretation of a full stop, as a hand: a closed fist.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The pair</span>
+                <img src="images/exp08-full-stop-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand drawing of a closed fist, with a lot of empty space below it. Right: the machine&rsquo;s drawing, a diagonal trail of small marks that thickens into dense black marks near the bottom. Each card has a printed label underneath.">
+                <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 3,373 full stops. Each frame was cut on the Cricut, and the labels were drawn with the Cricut pen.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The machine&rsquo;s drawing</span>
+                <img src="images/exp08-full-stop-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: a diagonal trail of small marks at the top that thickens into dense black strokes lower down, ending in heavy clusters near the bottom. The printed label underneath begins: Full stop, 3,373 full stops from one conversation.">
+                <p class="photo-caption">Each touch of the pen is one full stop from the data.</p>
+            </figure>
         </div>
 
         <div class="session-metadata">
@@ -1817,22 +1823,22 @@ void loop() { }
             <p class="photo-caption">Thirty-four seconds, filmed early in the run while I moved around the machine. Each touch of the pen is one comma from the data. The whole run took about 50 minutes.</p>
         </div>
 
-        <div class="photo-display">
-            <span class="photo-label">My hand gesture for a comma</span>
-            <img src="images/exp09-comma-hand-gesture.jpg" alt="A pen drawing of one hand gently clasping the wrist of another, inside a black circle edged with a ring of tiny comma shapes, on a white card with a raised frame." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My interpretation of a comma, as a hand: two hands, one folded over the other.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">The result: my hand gesture and the machine&rsquo;s drawing</span>
-            <img src="images/exp09-comma-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand drawing of two hands in a black circle, with a lot of empty space below it. Right: the machine&rsquo;s drawing, a diagonal trail of black marks that thickens into dense blocks. Each card has a printed label underneath." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 3,787 commas. Each frame was cut on the Cricut, and the labels were drawn with the Cricut pen.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">A closer look at the machine&rsquo;s drawing</span>
-            <img src="images/exp09-comma-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: a diagonal trail of fine black marks that gathers into dense, stepped blocks of hatching, thickest at the top left and again near the bottom right." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">Each touch of the pen is one comma from the data.</p>
+        <div class="photo-triptych">
+            <figure>
+                <span class="photo-label">My hand gesture</span>
+                <img src="images/exp09-comma-hand-gesture.jpg" alt="A pen drawing of one hand folded over another, inside a black circle edged with a ring of tiny comma shapes, on a white card with a raised frame.">
+                <p class="photo-caption">My interpretation of a comma, as a hand: two hands, one folded over the other.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The pair</span>
+                <img src="images/exp09-comma-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand drawing of two hands in a black circle. Right: the machine&rsquo;s drawing, a diagonal trail of black marks that thickens into dense blocks. Each card has a printed label underneath.">
+                <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 3,787 commas. The frames were cut on the Cricut, and the labels drawn with the Cricut pen.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The machine&rsquo;s drawing</span>
+                <img src="images/exp09-comma-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: a diagonal trail of fine black marks that gathers into dense, stepped blocks of hatching, thickest at the top left and again near the bottom right.">
+                <p class="photo-caption">Each touch of the pen is one comma from the data.</p>
+            </figure>
         </div>
 
         <div class="session-metadata">
@@ -2356,22 +2362,22 @@ void loop() { }
             <p class="photo-caption">Sixty-four seconds, about the whole run. Each mark is a stroke, then a lift of the pen, then a dot. The marks bunch together where the exclamation marks came close together in the conversation.</p>
         </div>
 
-        <div class="photo-display">
-            <span class="photo-label">My hand gesture for an exclamation mark</span>
-            <img src="images/exp10-exclamation-hand-gesture.jpg" alt="A stippled pen drawing of a hand with a raised index finger and the other fingers curled, on a white card with a raised frame" style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My interpretation of an exclamation mark, as a hand: a raised finger.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">The result: my hand gesture and the machine&rsquo;s drawing</span>
-            <img src="images/exp10-exclamation-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand-drawn raised finger. Right: the machine&rsquo;s drawing, with most of the marks bunched together in a dense band at the bottom and a few single marks spaced out above it. Each card has a printed label underneath." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 28 exclamation marks.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">A closer look at the machine&rsquo;s drawing</span>
-            <img src="images/exp10-exclamation-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: short slanting strokes and dots packed into a dense band at the bottom right, with a few single marks spaced out above. The printed label underneath reads: 28 exclamation marks from one conversation, reduced by Claude to two numbers: where, and how long since the last. Each one a stroke and a dot, gone over more times when the last came close." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">The marks bunch together where the exclamation marks came close together in the conversation, and are gone over more times there.</p>
+        <div class="photo-triptych">
+            <figure>
+                <span class="photo-label">My hand gesture</span>
+                <img src="images/exp10-exclamation-hand-gesture.jpg" alt="A stippled pen drawing of a hand with a raised index finger and the other fingers curled, on a white card with a raised frame">
+                <p class="photo-caption">My interpretation of an exclamation mark, as a hand: a raised finger.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The pair</span>
+                <img src="images/exp10-exclamation-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand-drawn raised finger. Right: the machine&rsquo;s drawing, with most of the marks bunched together in a dense band at the bottom and a few single marks spaced out above it. Each card has a printed label underneath.">
+                <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 28 exclamation marks.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The machine&rsquo;s drawing</span>
+                <img src="images/exp10-exclamation-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: short slanting strokes and dots packed into a dense band at the bottom right, with a few single marks spaced out above. The printed label underneath reads: 28 exclamation marks from one conversation, reduced by Claude to two numbers: where, and how long since the last. Each one a stroke and a dot, gone over more times when the last came close.">
+                <p class="photo-caption">The marks bunch together where the exclamation marks came close together in the conversation, and are gone over more times there.</p>
+            </figure>
         </div>
 
         <div class="session-metadata">
@@ -2530,22 +2536,22 @@ void loop() { }
             <p class="photo-caption">Twenty-seven seconds, filmed early in the run, when only the dense mass at the top of the drawing had been made. Each semicolon is a dot, then a short stroke gone over up to three times. The whole run took about three hours and 48 minutes.</p>
         </div>
 
-        <div class="photo-display">
-            <span class="photo-label">My hand gesture for a semicolon</span>
-            <img src="images/exp11-semicolon-hand-gesture.jpg" alt="A stippled pen drawing of a hand on a white card, held by a brass clip. The fingers pinch a thin thread that hangs from a real black button at the top of the card. Beneath the hand is printed: The Semicolon, Bridging Mark, 6,021 events, more than full stops, resists ending." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My interpretation of a semicolon, as a hand: the fingers pinch a thread hanging from a real black button. It is not drawn from data. It is a felt experience.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">The result: my hand gesture and the machine&rsquo;s drawing</span>
-            <img src="images/exp11-semicolon-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand drawing of a semicolon, with a lot of empty space below it. Right: the machine&rsquo;s drawing, a dense black mass that curves down the card, thins into fine strokes, then a block of heavier strokes, and ends in a few dark clusters. Each card has a printed label underneath." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 6,021 semicolons. The empty space on my card is on purpose.</p>
-        </div>
-
-        <div class="photo-display">
-            <span class="photo-label">A closer look at the machine&rsquo;s drawing</span>
-            <img src="images/exp11-semicolon-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: a dense black mass curving down to the right, its edges breaking into fine hair-like strokes, with a block of heavier strokes below it." style="object-fit: contain; background: var(--ink);">
-            <p class="photo-caption">The dense mass is made of the early semicolons, which fall close together in the conversation and land on top of each other.</p>
+        <div class="photo-triptych">
+            <figure>
+                <span class="photo-label">My hand gesture</span>
+                <img src="images/exp11-semicolon-hand-gesture.jpg" alt="A stippled pen drawing of a hand on a white card, held by a brass clip. The fingers pinch a thin thread that hangs from a real black button at the top of the card. Beneath the hand is printed: The Semicolon, Bridging Mark, 6,021 events, more than full stops, resists ending.">
+                <p class="photo-caption">My interpretation of a semicolon, as a hand: the fingers pinch a thread hanging from a real black button. It is not drawn from data. It is a felt experience.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The pair</span>
+                <img src="images/exp11-semicolon-human-and-machine.jpg" alt="Two cards hung together on a wooden arched board, held by a brass clip, against a green wall. Left: my hand drawing of a semicolon, with a lot of empty space below it. Right: the machine&rsquo;s drawing, a dense black mass that curves down the card, thins into fine strokes, then a block of heavier strokes, and ends in a few dark clusters. Each card has a printed label underneath.">
+                <p class="photo-caption">My hand gesture beside the machine&rsquo;s drawing from all 6,021 semicolons. The empty space on my card is on purpose.</p>
+            </figure>
+            <figure>
+                <span class="photo-label">The machine&rsquo;s drawing</span>
+                <img src="images/exp11-semicolon-details.jpg" alt="A close-up of the machine&rsquo;s drawing on watercolour paper: a dense black mass curving down to the right, its edges breaking into fine hair-like strokes, with a block of heavier strokes below it.">
+                <p class="photo-caption">The dense mass is made of the early semicolons, which fall close together in the conversation and land on top of each other.</p>
+            </figure>
         </div>
 
         <div class="session-metadata">
